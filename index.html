@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unifilar BTS</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="checks.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="assets/icon.svg" width="36" alt=""><span>Unifilar <b>BTS</b></span></div>
+    <i class="divider"></i>
+    <div class="dropdown">
+      <button id="project" data-menu="files" title="Projecte"><span id="title"></span><span data-icon="down"></span></button>
+      <div id="files" class="menu" hidden>
+        <button id="rename" data-icon="edit">Canvia el nom</button>
+        <button id="new" data-icon="plus">Esquema nou</button>
+        <button id="open" data-icon="open">Obre un fitxer JSON</button>
+        <button id="example" data-icon="antenna">Carrega l’exemple</button>
+      </div>
+    </div>
+    <span id="saved" title="Desat localment en aquest navegador" data-icon="cloud">Desat</span>
+    <div class="grow"></div>
+    <div class="history">
+      <button id="undo" title="Desfés (Ctrl + Z)" data-icon="undo"></button>
+      <button id="redo" title="Refés (Ctrl + Maj + Z)" data-icon="redo"></button>
+    </div>
+    <i class="divider"></i>
+    <div class="dropdown">
+      <button class="outline" data-menu="export" data-icon="download" title="Exporta"><span>Exporta</span><span data-icon="down"></span></button>
+      <div id="export" class="menu" hidden>
+        <button id="json" data-icon="file">Projecte editable · JSON</button>
+        <button id="svg" data-icon="image">Esquema vectorial · SVG</button>
+        <button id="png" data-icon="image">Imatge · PNG</button>
+      </div>
+    </div>
+    <button class="primary" id="check" data-icon="check" title="Comprova la instal·lació">Comprova</button>
+  </header>
+  <main>
+    <aside id="library">
+      <div class="aside-head"><h1>Components</h1><button id="collapse" title="Amaga la biblioteca" data-icon="panel"></button></div>
+      <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Cerca components…" aria-label="Cerca components"></label>
+      <div id="list"></div>
+      <button class="guide" data-icon="help" id="help">Guia ràpida<span class="grow"></span><kbd>?</kbd></button>
+    </aside>
+    <section id="workspace" aria-label="Espai de treball">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Esquema unifilar"></svg>
+      <button id="expand" data-icon="panel" class="float" title="Mostra els components"></button>
+      <div class="float tools">
+        <button data-tool="pointer" title="Selecciona (V)" data-icon="pointer"></button>
+        <button data-tool="hand" title="Desplaça (H)" data-icon="hand"></button>
+        <i class="divider"></i>
+        <button data-tool="link" title="Connecta (C)" data-icon="link"></button>
+        <button data-tool="text" title="Anotació (T)" data-icon="text"></button>
+        <i class="divider"></i>
+        <button id="grid" title="Quadrícula (G)" aria-pressed="true" data-icon="grid"></button>
+      </div>
+      <div class="float" id="cable-tool" hidden><select id="cable-select" aria-label="Tipus de cable"></select><span id="connect-hint"></span></div>
+      <div id="inspector" class="float" hidden></div>
+      <div class="float zoom">
+        <button title="Allunya" id="out" data-icon="minus"></button><button id="percent" title="Restableix el zoom"></button><button title="Apropa" id="in" data-icon="plus"></button>
+        <i class="divider"></i><button title="Ajusta a la pantalla (F)" id="fit" data-icon="fit"></button>
+      </div>
+      <div class="float legend"><span>Coaxial RF</span><span>Fibra òptica</span></div>
+      <div id="toast" role="status" hidden></div>
+    </section>
+  </main>
+  <footer><span id="counts"></span><div class="grow"></div><span id="status"></span></footer>
+  <input type="file" accept=".json,application/json" id="upload" hidden>
+  <dialog><form method="dialog"><div class="aside-head"><h2></h2><button title="Tanca" value="cancel" formnovalidate data-icon="close"></button></div><div id="content"></div><div id="actions"></div></form></dialog>
+</body>
+</html>
